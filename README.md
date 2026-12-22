@@ -212,8 +212,8 @@ raw-data fits are used in firmware.
 ## Authors
 
 - [Dibyendu Maity](https://github.com/runtime-terror404)
-- [Swati Kumari](mailto:teammate1@example.com)
-- [Avijit Sarkar](mailto:teammate2@example.com)
+- [Avijit Sarkar](mailto:sarkaravijit838@gmail.com)
+- [Swati Kumari](mailto:swatigupta81021@gmail.com)
 
 ---
 
