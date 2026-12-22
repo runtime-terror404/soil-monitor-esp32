@@ -204,9 +204,14 @@ to 61 raw sensor readings from 10 soil samples against laboratory reference data
 raw-data fits are used in firmware.
 
 > [!WARNING]
-> The V3 models are empirical fits on a small dataset with weak correlation.
-> Treat their output as rough estimates, not lab-grade measurements. Details,
-> limitations and reproduction steps are in
+> The V3 models cannot reliably recover lab values: on unseen samples the simple
+> linear model averaged 14.6 % (N), 18.6 % (P) and 12.7 % (K) absolute error, and
+> predictions cluster near the dataset average.
+> The limitation is physical, not mathematical — the ISE sensor measures
+> dissolved, plant-available ions, while the lab reference is a total-nutrient
+> digest, so the two are not the same quantity.
+> Treat model output as a rough indicator, not a lab-grade measurement. Details,
+> limitations, future-work steps and reproduction instructions are in
 > [calibration/README.md](calibration/README.md).
 
 ## Authors

@@ -35,17 +35,47 @@ least-squares fits but labels the power law "Model 3". That is Model 4 in
 
 ## Limitations (read before trusting outputs)
 
-- The raw dataset is small: 61 readings across 10 samples. The fits are weak:
-  linear slopes are negative and power-law exponents are near zero. Treat the
+- **Weak predictions.** On unseen samples the simple linear model averaged
+  14.6 % (N), 18.6 % (P) and 12.7 % (K) absolute error. Training errors are
+  lower, but predictions are nearly constant — e.g. seven of the ten samples had
+  maximum-moisture nitrogen readings of 21–27 mg/kg while their lab nitrogen
+  values ranged from 67 to 138 mg/kg; potassium predictions cluster around
+  124–129 mg/kg while actual values range from 100 to 163.
+- **Small dataset.** The raw dataset is only 61 readings across 10 samples. The
+  linear slopes are negative and power-law exponents are near zero; treat
   predictions as rough empirical estimates, not lab-grade measurements.
-- Interpolating the sparse moisture readings to a regular grid (PCHIP) was
-  tried and rejected: interpolation invents data points and made the fits look
-  better than the raw evidence supports. Firmware uses the raw-data models
-  only; the interpolated CSVs and `i` coefficient variants are kept for
-  completeness.
-- The ISE sensor responds to dissolved (plant-available) ions while the lab
-  reference is a total-nutrient digest — they are not the same quantity, which
-  likely explains the poor fit.
+- **Interpolation rejected.** Interpolating the sparse moisture readings to a
+  regular grid (PCHIP) was tried and rejected: interpolation invents data
+  points and made the fits look better than the raw evidence supports. Firmware
+  uses the raw-data models only; the interpolated CSVs and `i` coefficient
+  variants are kept for completeness.
+- **The limitation is physical, not mathematical.** The ISE sensor measures
+  dissolved, plant-available ions in the soil solution, while the laboratory
+  reference measures total nutrients extracted from both dissolved and bound
+  forms. The ratio between the two varies with organic matter, clay content,
+  pH, fertilization history and microbial activity — factors the sensor does
+  not measure — so sensor readings do not uniquely determine lab nutrient
+  values, and no regression model can fix that.
+
+## Future work
+
+The calibration methodology needs to change before a better fit is possible:
+
+1. **Solution calibration** — validate the sensor in standard KNO3, KH2PO4 and
+   KCl solutions (10, 50, 100, 500 ppm) to check the Nernst response, operating
+   range, detection limit and electrode cross-interference before soil tests.
+2. **Moisture standardization** — measure all samples at the same moisture
+   condition using the saturated-paste method.
+3. **Available-nutrient references** — compare against lab tests of available
+   nutrients (KCl-extractable N, Olsen/Bray P, ammonium-acetate-extractable K)
+   rather than total nutrients; that is the nutrient pool the sensor actually
+   detects.
+4. **Larger dataset** — at least 20–30 diverse soils spanning organic matter,
+   texture and pH.
+5. **Two-phase calibration** — lab phase: validate the sensor, use saturated
+   paste and available-nutrient references to fit the model; field phase: apply
+   moisture correction followed by the calibration model to estimate
+   lab-equivalent available nutrient concentrations.
 
 ## Reproduce
 
