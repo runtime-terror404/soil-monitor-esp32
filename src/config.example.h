@@ -43,7 +43,7 @@ const String ERR_LOG_SCRIPT_URL = "https://script.google.com/macros/s/YOUR_ERROR
 #define MOISTURE_AIR_VALUE    3600   // dry sensor in open air
 #define MOISTURE_WATER_VALUE  1900   // sensor submerged in water
 
-// --- DHT11 (Future) ---
+// --- DHT11 ---
 #define DHT11_PIN   12
 
 // --- OLED (SSD1306 128x64 I2C) ---

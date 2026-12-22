@@ -93,9 +93,7 @@ const int screenCount = 4;
 unsigned long wifiDisconnectTime = 0;
 bool wifiWasConnected = false;
 
-// =============================================
-// Helper: POST JSON to Google Script
-// =============================================
+// POST JSON to a Google Apps Script endpoint; returns true on HTTP 200.
 bool postToGoogle(const String& url, JsonDocument& doc) {
   if (WiFi.status() != WL_CONNECTED) return false;
 
@@ -118,9 +116,6 @@ bool postToGoogle(const String& url, JsonDocument& doc) {
   return false;
 }
 
-// =============================================
-// Helper: Get current timestamp string
-// =============================================
 String getTimestamp() {
   struct tm timeinfo;
   if (!getLocalTime(&timeinfo)) {
@@ -131,21 +126,16 @@ String getTimestamp() {
   return String(buf);
 }
 
-// =============================================
-// SETUP
-// =============================================
 void setup() {
   Serial.begin(115200);
   Wire.begin();
 
-  // --- Init Display ---
   if (!display.begin()) {
     Serial.println("SSD1306 allocation failed");
     for (;;);
   }
   delay(1500);
 
-  // --- Connect WiFi ---
   Serial.print("Connecting to WiFi");
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   while (WiFi.status() != WL_CONNECTED) {
@@ -185,7 +175,7 @@ void setup() {
     request->send(200, "application/json", response);
   });
 
-  // Route: History proxy (ESP32 fetches from Google, browser avoids CORS)
+  // Route: History proxy
   server.on("/api/history", HTTP_GET, [](AsyncWebServerRequest* request) {
     static String cachedHistory = "{}";
     static unsigned long lastFetch = 0;
@@ -215,9 +205,8 @@ void setup() {
   // Route: Calibration — deferred to loop() to avoid watchdog in async_tcp
   server.on("/api/calibrate", HTTP_POST,
     [](AsyncWebServerRequest* request) {
-      // Body handler below does the work
     },
-    nullptr,  // no upload handler
+    nullptr,
     [](AsyncWebServerRequest* request, uint8_t* data, size_t len, size_t index, size_t total) {
 
     // Only process when all chunks received
@@ -246,7 +235,7 @@ void setup() {
     request->send(200, "application/json", "{\"status\":\"ok\",\"msg\":\"Saved to calibration sheet\"}");
   });
 
-  // Route: V3 Model Test — set sample + return predictions/errors
+  // Route: V3 Model Test — select or clear lab sample
   server.on("/api/v3/test", HTTP_POST,
     [](AsyncWebServerRequest* request) {},
     nullptr,
@@ -430,7 +419,6 @@ void setup() {
   server.begin();
   Serial.println("HTTP server started");
 
-  // --- Init Sensors ---
   npkSensor.begin(NPK_SLAVE_ID, NPK_BAUD_RATE);
   moistureSensor.begin(MOISTURE_AIR_VALUE, MOISTURE_WATER_VALUE);
   dht11Sensor.begin();
@@ -439,9 +427,6 @@ void setup() {
   Serial.println("Ready.");
 }
 
-// =============================================
-// LOOP
-// =============================================
 void loop() {
   unsigned long now = millis();
 
@@ -476,7 +461,7 @@ void loop() {
     moistureSensor.read();
     mbuf[midx] = moistureSensor.getRaw();
     midx = (midx + 1) % 10;
-    if (mcnt < 10) mcnt++;
+    if (mcnt < 10) mcnt++;  // average uses only the filled slots until 10 samples
 
     long sum = 0;
     for (int i = 0; i < mcnt; i++) sum += mbuf[i];
@@ -497,7 +482,6 @@ void loop() {
       gDhtTemp = dht11Sensor.getTemperature();
       gDhtHum  = dht11Sensor.getHumidity();
     }
-    // Currently always returns false — keeps NaN globals
   }
 
   // --- Task 4: Swap OLED Screen (variable duration) ---

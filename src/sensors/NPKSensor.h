@@ -19,6 +19,7 @@ public:
 private:
   static void preTransmission();
   static void postTransmission();
+  // ModbusMaster callbacks are static C functions, so they use this pointer to reach the pins.
   static NPKSensor* _instance;
 
   uint8_t  _rePin, _dePin;

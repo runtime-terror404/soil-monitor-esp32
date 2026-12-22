@@ -191,7 +191,6 @@ const char index_html[] PROGMEM = R"rawliteral(
         <span id="v3Status" style="font-size:0.85rem;color:var(--text-muted)"></span>
       </div>
 
-      <!-- Model 1: Simple Linear -->
       <div class="v3-model-card" id="cardM1">
         <h3>M1: Simple Linear</h3>
         <div class="v3-row"><span class="v3-label">N</span><span class="v3-val" id="m1_N">--</span></div>
@@ -203,7 +202,6 @@ const char index_html[] PROGMEM = R"rawliteral(
         <div class="v3-row"><span class="v3-label">K err</span><span class="v3-err" id="m1_K_err">--</span></div>
       </div>
 
-      <!-- Model 2: Linear + Moisture -->
       <div class="v3-model-card" id="cardM2">
         <h3>M2: Linear + Moisture</h3>
         <div class="v3-row"><span class="v3-label">N</span><span class="v3-val" id="m2_N">--</span></div>
@@ -215,7 +213,6 @@ const char index_html[] PROGMEM = R"rawliteral(
         <div class="v3-row"><span class="v3-label">K err</span><span class="v3-err" id="m2_K_err">--</span></div>
       </div>
 
-      <!-- Model 4: Power Law -->
       <div class="v3-model-card" id="cardM4">
         <h3>M4: Power Law</h3>
         <div class="v3-row"><span class="v3-label">N</span><span class="v3-val" id="m4_N">--</span></div>
@@ -236,10 +233,9 @@ const char index_html[] PROGMEM = R"rawliteral(
   </div>
 
   <script>
-    // --- Google Script URL (must match config.h LOG_SCRIPT_URL) ---
+    // Auto-log Web App URL (must match config.h LOG_SCRIPT_URL).
     const LOG_SCRIPT_URL = "https://script.google.com/macros/s/YOUR_LOG_SCRIPT_ID/exec";
 
-    // --- Clock ---
     function updateClock() {
       const now = new Date();
       document.getElementById("time").innerText = now.toLocaleTimeString("en-US", { hour12: false });
@@ -247,10 +243,8 @@ const char index_html[] PROGMEM = R"rawliteral(
     }
     setInterval(updateClock, 1000); updateClock();
 
-    // --- Stores full cloud data (like weather_station's fullCloudData) ---
     let fullCloudData = { labels: [], n: [], p: [], k: [], moisture: [] };
 
-    // --- Chart.js Setup ---
     const ctx = document.getElementById("trendChart").getContext("2d");
     Chart.defaults.color = "#888891";
     Chart.defaults.font.family = "'Inter', sans-serif";
@@ -275,7 +269,6 @@ const char index_html[] PROGMEM = R"rawliteral(
       }
     });
 
-    // --- Fetch Live Data ---
     async function fetchSensorData() {
       try {
         const res = await fetch("/api/data");
@@ -286,7 +279,6 @@ const char index_html[] PROGMEM = R"rawliteral(
         document.getElementById("valMoist").innerHTML = `${d.moisture}<span class="unit">%</span>`;
         document.getElementById("moistRaw").innerText = `Raw: ${d.moistureRaw}`;
 
-        // NPK error flag on all three cards
         const errOk = d.npkError === 0;
         const errText = errOk ? "OK" : "ERR";
         const errClass = errOk ? "npk-err-ok" : "npk-err-bad";
@@ -306,7 +298,7 @@ const char index_html[] PROGMEM = R"rawliteral(
       } catch (e) { console.log("Waiting for ESP32..."); }
     }
 
-    // --- Fetch Cloud History (direct from Google, like weather_station) ---
+    // --- Fetch Cloud History (direct from Google) ---
     async function fetchHistory() {
       try {
         const response = await fetch(LOG_SCRIPT_URL);
@@ -314,7 +306,6 @@ const char index_html[] PROGMEM = R"rawliteral(
 
         if (history.error) { console.log("Google: " + history.error); return; }
 
-        // Save full payload locally (like weather_station's fullCloudData)
         fullCloudData = history;
         updateChartDisplay();
       } catch (error) { console.log("Error fetching history", error); }
@@ -331,7 +322,6 @@ const char index_html[] PROGMEM = R"rawliteral(
       var kArr = (fullCloudData.k || []).slice(-MAX);
       var mArr = (fullCloudData.moisture || []).slice(-MAX);
 
-      // Format timestamps
       const labels = lbls.map(t => {
         const d = new Date(t);
         return d.toLocaleTimeString("en-US", { hour12: false, hour: "2-digit", minute: "2-digit" });
@@ -386,7 +376,7 @@ const char index_html[] PROGMEM = R"rawliteral(
       }
     });
 
-    // --- Open Calibration Sheet in new tab ---
+    // Calibration sheet share link (Share -> Anyone with link -> Viewer) opened by "View Sheet".
     const CALIB_SHEET_URL = "https://docs.google.com/spreadsheets/d/YOUR_CALIBRATION_SHEET_ID/edit";
     document.getElementById("btnOpenSheet").addEventListener("click", () => {
       window.open(CALIB_SHEET_URL, "_blank");
@@ -466,7 +456,6 @@ const char index_html[] PROGMEM = R"rawliteral(
       const name = document.getElementById("v3SampleName").value.trim().toUpperCase();
 
       if (!name) {
-        // Blank field: clear selection + clear errors
         await fetch("/api/v3/test", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -500,7 +489,6 @@ const char index_html[] PROGMEM = R"rawliteral(
       }
     });
 
-    // SAVE button
     document.getElementById("btnV3Save").addEventListener("click", async () => {
       const msgEl = document.getElementById("v3Status");
       if (!v3Selected) {

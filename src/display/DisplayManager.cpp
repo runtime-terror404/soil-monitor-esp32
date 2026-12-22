@@ -29,7 +29,6 @@ void DisplayManager::drawHeader(const char* title) {
   _oled.drawFastHLine(0, 10, _width, SSD1306_WHITE);
 }
 
-// --- Screen 0: IP Address ---
 void DisplayManager::showIPScreen(const String& ip) {
   _oled.clearDisplay();
   drawHeader("SOIL MONITOR");
@@ -46,7 +45,6 @@ void DisplayManager::showIPScreen(const String& ip) {
   _oled.display();
 }
 
-// --- Screen 1: NPK Values ---
 void DisplayManager::showNPKScreen(uint16_t n, uint16_t p, uint16_t k, bool valid) {
   _oled.clearDisplay();
   drawHeader("NPK Sensor (mg/kg)");
@@ -74,7 +72,6 @@ void DisplayManager::showNPKScreen(uint16_t n, uint16_t p, uint16_t k, bool vali
   _oled.display();
 }
 
-// --- Screen 2: Soil Moisture ---
 void DisplayManager::showMoistureScreen(int percent) {
   _oled.clearDisplay();
   drawHeader("Soil Moisture");
@@ -85,7 +82,6 @@ void DisplayManager::showMoistureScreen(int percent) {
   _oled.setTextSize(1);
   _oled.print(" %");
 
-  // Draw bar at bottom
   int barX = 4, barY = 54;
   int barW = _width - 8, barH = 8;
   _oled.drawRect(barX, barY, barW, barH, SSD1306_WHITE);
@@ -96,7 +92,6 @@ void DisplayManager::showMoistureScreen(int percent) {
   _oled.display();
 }
 
-// --- Screen 3: DHT11 ---
 void DisplayManager::showDHT11Screen(float temp, float hum) {
   _oled.clearDisplay();
   drawHeader("DHT11 Sensor");
