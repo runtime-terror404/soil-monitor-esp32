@@ -1,0 +1,7 @@
+.pio/
+.vscode/
+.claude/
+.local/
+CLAUDE.md
+src/config.h
+calibration/v3/plots/
