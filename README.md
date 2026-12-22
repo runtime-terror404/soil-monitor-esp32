@@ -8,24 +8,24 @@ dashboard with Google Sheets logging and on-device V3 calibration models.
 ![Dashboard UI](docs/dashboard.png)
 
 > [!NOTE]
-> Every feature described here — including the V3 model-test section and the
-> error-log save — was verified on hardware and demonstrated at our end-semester
+> Every feature described here, including the V3 model-test section and the
+> error-log save, was verified on hardware and demonstrated at our end-semester
 > project exam.
 
 ## Features
 
-- **NPK sensing** — Labart LNPK-101 on RS485/Modbus (slave 1, 9600 baud). Keeps
+- **NPK sensing**: Labart LNPK-101 on RS485/Modbus (slave 1, 9600 baud). Keeps
   the last good values on a Modbus error and exposes an OK/ERR flag on the dashboard.
-- **Soil moisture** — 10-sample rolling average of the analog sensor on GPIO34,
+- **Soil moisture**: 10-sample rolling average of the analog sensor on GPIO34,
   mapped to 0–100 % from air/water calibration points; raw ADC value displayed too.
-- **Temperature & humidity** — DHT11 on GPIO12 (`--` shown until a valid read).
-- **OLED status display** — 128×64 SSD1306 cycling IP / NPK / moisture / DHT11 screens.
-- **Web dashboard** — live cards, NPK OK/ERR flags, 4-dataset trend chart
+- **Temperature & humidity**: DHT11 on GPIO12 (`--` shown until a valid read).
+- **OLED status display**: 128×64 SSD1306 cycling IP / NPK / moisture / DHT11 screens.
+- **Web dashboard**: live cards, NPK OK/ERR flags, 4-dataset trend chart
   (24-point sliding window ≈ 2 hours), calibration save, V3 model-test cards and
   a live clock in a 12-column responsive grid.
-- **Google Sheets logging** — auto-log every 5 minutes, manual calibration readings
+- **Google Sheets logging**: auto-log every 5 minutes, manual calibration readings
   and V3 error-log rows via three Google Apps Scripts.
-- **V3 calibration models** — M1 Simple Linear, M2 Linear + Moisture and M4 Power
+- **V3 calibration models**: M1 Simple Linear, M2 Linear + Moisture and M4 Power
   Law evaluated on live sensor readings (raw-data fits; see
   [calibration/README.md](calibration/README.md)).
 
@@ -84,14 +84,14 @@ cp src/config.example.h src/config.h
 Then edit `src/config.h`:
 
 - `WIFI_SSID`, `WIFI_PASSWORD`
-- `LOG_SCRIPT_URL`, `CALIBRATION_SCRIPT_URL`, `ERR_LOG_SCRIPT_URL` — Google Apps
+- `LOG_SCRIPT_URL`, `CALIBRATION_SCRIPT_URL`, `ERR_LOG_SCRIPT_URL`: Google Apps
   Script Web App URLs (see below)
 
 Also update the two browser-side constants in `src/webpage.h`:
 
-- `LOG_SCRIPT_URL` — must match `config.h` (the dashboard fetches chart history
+- `LOG_SCRIPT_URL`: must match `config.h` (the dashboard fetches chart history
   directly from Google)
-- `CALIB_SHEET_URL` — share link of the calibration sheet for the "View Sheet" button
+- `CALIB_SHEET_URL`: share link of the calibration sheet for the "View Sheet" button
 
 `src/config.h` is gitignored so your credentials and URLs stay out of the repo.
 
@@ -171,7 +171,7 @@ are shown green below 10 % and red otherwise.
 
 ## Firmware architecture
 
-Modular classes — `NPKSensor`, `MoistureSensor`, `DHT11Sensor`, `DisplayManager` —
+Modular classes (`NPKSensor`, `MoistureSensor`, `DHT11Sensor`, `DisplayManager`)
 driven by a non-blocking `millis()` loop in `src/main.cpp` with 8 tasks:
 
 | # | Task | Interval | Notes |
@@ -191,7 +191,7 @@ The V3 save POST runs inside its route handler.
 
 The dashboard's V3 Model Test section evaluates three regression models fitted
 to 61 raw sensor readings from 10 soil samples against laboratory reference data
-(hardcoded for samples `T1`–`T21`): Lab values were converted from kg/ha
+(hardcoded for samples `T1`–`T21`). Lab values were converted from kg/ha
 (÷ 2.24); P is compared as P₂O₅ and K as K₂O.
 
 | Model | Form |
@@ -207,7 +207,7 @@ raw-data fits are used in firmware.
 > The V3 models cannot reliably recover lab values: on unseen samples the simple
 > linear model averaged 14.6 % (N), 18.6 % (P) and 12.7 % (K) absolute error, and
 > predictions cluster near the dataset average.
-> The limitation is physical, not mathematical — the ISE sensor measures
+> The limitation is physical, not mathematical: the ISE sensor measures
 > dissolved, plant-available ions, while the lab reference is a total-nutrient
 > digest, so the two are not the same quantity.
 > Treat model output as a rough indicator, not a lab-grade measurement. Details,
@@ -222,4 +222,4 @@ raw-data fits are used in firmware.
 
 ---
 
-MIT licensed — see [LICENSE](LICENSE).
+MIT licensed. See [LICENSE](LICENSE).

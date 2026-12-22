@@ -6,10 +6,10 @@ here; it is the one deployed in firmware.
 
 ## Data
 
-- `org_data/npk_sensor_data2.csv` — 61 raw readings from 10 soil samples
+- `org_data/npk_sensor_data2.csv`: 61 raw readings from 10 soil samples
   (`S-5, S-6, S-8, S-9, S-12, S-13, S-14, S-15, S-18, S-21`), measured with the
   Labart LNPK-101 sensor at several moisture levels.
-- `org_data/soil_treatment_lab_data.csv` — laboratory reference values for 21
+- `org_data/soil_treatment_lab_data.csv`: laboratory reference values for 21
   soil treatments (`T1`–`T21`). Sample `S-n` maps to treatment `Tn`.
 
 Lab values are in kg/ha; the scripts convert to mg/kg by dividing by 2.24.
@@ -37,9 +37,9 @@ least-squares fits but labels the power law "Model 3". That is Model 4 in
 
 - **Weak predictions.** On unseen samples the simple linear model averaged
   14.6 % (N), 18.6 % (P) and 12.7 % (K) absolute error. Training errors are
-  lower, but predictions are nearly constant — e.g. seven of the ten samples had
+  lower, but predictions are nearly constant: seven of the ten samples had
   maximum-moisture nitrogen readings of 21–27 mg/kg while their lab nitrogen
-  values ranged from 67 to 138 mg/kg; potassium predictions cluster around
+  values ranged from 67 to 138 mg/kg, and potassium predictions cluster around
   124–129 mg/kg while actual values range from 100 to 163.
 - **Small dataset.** The raw dataset is only 61 readings across 10 samples. The
   linear slopes are negative and power-law exponents are near zero; treat
@@ -53,29 +53,29 @@ least-squares fits but labels the power law "Model 3". That is Model 4 in
   dissolved, plant-available ions in the soil solution, while the laboratory
   reference measures total nutrients extracted from both dissolved and bound
   forms. The ratio between the two varies with organic matter, clay content,
-  pH, fertilization history and microbial activity — factors the sensor does
-  not measure — so sensor readings do not uniquely determine lab nutrient
+  pH, fertilization history and microbial activity (factors the sensor does
+  not measure), so sensor readings do not uniquely determine lab nutrient
   values, and no regression model can fix that.
 
 ## Future work
 
 The calibration methodology needs to change before a better fit is possible:
 
-1. **Solution calibration** — validate the sensor in standard KNO3, KH2PO4 and
+1. **Solution calibration.** Validate the sensor in standard KNO3, KH2PO4 and
    KCl solutions (10, 50, 100, 500 ppm) to check the Nernst response, operating
    range, detection limit and electrode cross-interference before soil tests.
-2. **Moisture standardization** — measure all samples at the same moisture
+2. **Moisture standardization.** Measure all samples at the same moisture
    condition using the saturated-paste method.
-3. **Available-nutrient references** — compare against lab tests of available
+3. **Available-nutrient references.** Compare against lab tests of available
    nutrients (KCl-extractable N, Olsen/Bray P, ammonium-acetate-extractable K)
    rather than total nutrients; that is the nutrient pool the sensor actually
    detects.
-4. **Larger dataset** — at least 20–30 diverse soils spanning organic matter,
-   texture and pH.
-5. **Two-phase calibration** — lab phase: validate the sensor, use saturated
-   paste and available-nutrient references to fit the model; field phase: apply
-   moisture correction followed by the calibration model to estimate
-   lab-equivalent available nutrient concentrations.
+4. **Larger dataset.** Collect at least 20–30 diverse soils spanning organic
+   matter, texture and pH.
+5. **Two-phase calibration.** In the lab phase, validate the sensor and use
+   saturated paste plus available-nutrient references to fit the model. In the
+   field phase, apply moisture correction followed by the calibration model to
+   estimate lab-equivalent available nutrient concentrations.
 
 ## Reproduce
 

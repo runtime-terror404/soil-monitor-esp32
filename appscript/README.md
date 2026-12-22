@@ -20,8 +20,8 @@ auto-log `doGet` expects row 1 to be the header.
 
 Each table below shows the columns in order. To populate a sheet quickly: click
 the **copy button** on the code block under the table (the headers are
-tab-separated there) and paste into cell **A1** — Google Sheets splits tabs
-into columns automatically. On narrow screens the tables scroll horizontally.
+tab-separated there) and paste into cell **A1**; Google Sheets splits tabs into
+columns automatically. On narrow screens the tables scroll horizontally.
 
 ### Auto-Log sheet (`appscript_auto_log.js`)
 
@@ -53,7 +53,7 @@ Timestamp	Sample Name	Lab N	Raw N	Linear N	Linear N Err%	MoistLin N	MoistLin N E
 ## 2. Paste the script into the sheet
 
 1. Open the sheet, then **Extensions → Apps Script**. (The script must be
-   created from the sheet so it is bound to it — `getActiveSpreadsheet()` reads
+   created from the sheet so it is bound to it; `getActiveSpreadsheet()` reads
    the sheet the script is attached to.)
 2. Delete the default `myFunction() {}` if present.
 3. Paste the contents of the matching `.js` file from this folder.
@@ -69,7 +69,7 @@ Timestamp	Sample Name	Lab N	Raw N	Linear N	Linear N Err%	MoistLin N	MoistLin N E
 4. Click **Deploy**. The first time, authorize access: choose your account →
    "Google hasn't verified this app" → **Advanced → Go to project (unsafe) →
    Allow** (the script is your own).
-5. Copy the **Web app URL** — it looks like
+5. Copy the **Web app URL**. It looks like
    `https://script.google.com/macros/s/AKfy.../exec`.
 
 ### What you get back
@@ -93,11 +93,11 @@ Paste the three deployment URLs into `src/config.h`:
 | `appscript_error_log.js` | `ERR_LOG_SCRIPT_URL` |
 
 Also update **`src/webpage.h`**:
-- `LOG_SCRIPT_URL` — same Auto-Log URL as in `config.h` (the dashboard JavaScript
+- `LOG_SCRIPT_URL`: same Auto-Log URL as in `config.h` (the dashboard JavaScript
   fetches history directly from Google, so it has its own copy of the URL)
-- `CALIB_SHEET_URL` — the Calibration sheet share link for the "View Sheet" button
+- `CALIB_SHEET_URL`: the Calibration sheet share link for the "View Sheet" button
 
-> The repository ships with placeholder URLs. Keep the real ones out of git —
+> The repository ships with placeholder URLs. Keep the real ones out of git:
 > anyone with a `/exec` URL can append rows to your sheet.
 
 ## Requests and responses
@@ -123,8 +123,8 @@ curl -X POST -H 'Content-Type: application/json' \
 After you change a script, the existing URL keeps serving the old code until you
 publish a new version: **Deploy → Manage deployments → edit (pencil icon) →
 Version: New version → Deploy**. This keeps the same `/exec` URL. Creating a
-"New deployment" instead produces a **different** URL that you must re-paste
-into `config.h` / `webpage.h`.
+"New deployment" instead produces a different URL that you must re-paste into
+`config.h` / `webpage.h`.
 
 ## Minimal permissions
 
